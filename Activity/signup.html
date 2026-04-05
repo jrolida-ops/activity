@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — Web System</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+            padding: 2.5rem 2rem;
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+        
+        .card-header h1 {
+            font-size: 1.6rem;
+            color: #1e1b4b;
+            margin-bottom: .25rem;
+        }
+        
+        .card-header p {
+            font-size: .9rem;
+            color: #6b7280;
+        }
+        
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+        
+        label {
+            display: block;
+            font-size: .875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: .35rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: .6rem .85rem;
+            border: 1.5px solid #d1d5db;
+            border-radius: 7px;
+            font-size: .95rem;
+            color: #111827;
+            transition: border-color .2s;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: .7rem;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            margin-top: 1.25rem;
+        }
+        
+        .btn:hover {
+            background: #4338ca;
+        }
+        
+        .footer-link {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: .875rem;
+            color: #6b7280;
+        }
+        
+        .footer-link a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h1>Create Account</h1>
+            <p>Fill in the details below to register</p>
+        </div>
+
+        <form action="register.php" method="POST" novalidate>
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Juan Dela Cruz" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="juan@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="juandc" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+        </form>
+
+        <p class="footer-link">
+            Already have an account? <a href="login.html">Log in here</a>
+        </p>
+    </div>
+
+    <script>
+        // Client-side password match check (server also validates)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const pw = document.getElementById('password').value;
+            const cpw = document.getElementById('confirm_password').value;
+            if (pw !== cpw) {
+                e.preventDefault();
+                alert('Passwords do not match. Please try again.');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

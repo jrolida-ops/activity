@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Web System</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+            padding: 2.5rem 2rem;
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+        
+        .card-header h1 {
+            font-size: 1.6rem;
+            color: #1e1b4b;
+            margin-bottom: .25rem;
+        }
+        
+        .card-header p {
+            font-size: .9rem;
+            color: #6b7280;
+        }
+        
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+        
+        label {
+            display: block;
+            font-size: .875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: .35rem;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: .6rem .85rem;
+            border: 1.5px solid #d1d5db;
+            border-radius: 7px;
+            font-size: .95rem;
+            color: #111827;
+            transition: border-color .2s;
+            outline: none;
+        }
+        
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: .7rem;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+            margin-top: 1.25rem;
+        }
+        
+        .btn:hover {
+            background: #4338ca;
+        }
+        
+        .footer-link {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: .875rem;
+            color: #6b7280;
+        }
+        
+        .footer-link a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+        /* User Type Selection */
+        
+        .user-type-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .user-type-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .user-type-card:hover {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        
+        .user-type-card i {
+            font-size: 2rem;
+            color: #6b7280;
+            transition: color 0.3s ease;
+        }
+        
+        .user-type-card:hover i {
+            color: white;
+        }
+        
+        .user-type-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            color: #374151;
+            transition: color 0.3s ease;
+        }
+        
+        .user-type-card:hover h3 {
+            color: white;
+        }
+        
+        .user-type-card p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+        
+        .user-type-card:hover p {
+            color: #e0e7ff;
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+            margin-top: 0.5rem;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        /* Error message passed via URL query string */
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            border-radius: 7px;
+            padding: .65rem 1rem;
+            font-size: .875rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+            border-radius: 7px;
+            padding: .65rem 1rem;
+            font-size: .875rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h1>Welcome to Jeannhella's Cafe</h1>
+            <p>Choose your login type</p>
+        </div>
+
+        <!-- Show error/success if redirected back with ?error= or ?success= -->
+        <div id="error-box" class="alert-error" style="display:none;"></div>
+        <div id="success-box" class="alert-success" style="display:none;"></div>
+
+        <!-- User Type Selection -->
+        <div class="user-type-selection">
+            <div class="user-type-card" onclick="selectUserType('customer')">
+                <i class="bi bi-person-circle"></i>
+                <h3>Customer Login</h3>
+                <p>Browse menu and place orders</p>
+            </div>
+            <div class="user-type-card" onclick="selectUserType('staff')">
+                <i class="bi bi-person-badge"></i>
+                <h3>Staff Login</h3>
+                <p>Manage orders and products</p>
+            </div>
+            <div class="user-type-card" onclick="selectUserType('admin')">
+                <i class="bi bi-gear"></i>
+                <h3>Admin Login</h3>
+                <p>Full system management</p>
+            </div>
+        </div>
+
+        <!-- Login Form (hidden initially) -->
+        <form id="login-form-element" action="login.php" method="POST" style="display: none;">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <input type="hidden" id="user_type" name="user_type" value="">
+
+            <button type="submit" class="btn">Log In</button>
+
+            <button type="button" class="btn btn-secondary" onclick="backToSelection()">Back</button>
+        </form>
+        <p class="footer-link">
+            Don't have an account? <a href="signup.html">Register here</a>
+        </p>
+    </div>
+
+    <script>
+        // Display error/success message from URL query string
+        const params = new URLSearchParams(window.location.search);
+        const err = params.get('error');
+        const success = params.get('success');
+        if (err) {
+            const box = document.getElementById('error-box');
+            box.textContent = decodeURIComponent(err);
+            box.style.display = 'block';
+        }
+        if (success) {
+            const box = document.getElementById('success-box');
+            box.textContent = decodeURIComponent(success);
+            box.style.display = 'block';
+        }
+
+        function selectUserType(userType) {
+            // Hide user type selection
+            document.querySelector('.user-type-selection').style.display = 'none';
+            document.querySelector('.card-header p').textContent = userType.charAt(0).toUpperCase() + userType.slice(1) + ' Login';
+
+            // Show login form
+            document.getElementById('login-form-element').style.display = 'block';
+            document.getElementById('user_type').value = userType;
+
+            // Update header based on user type
+            const header = document.querySelector('.card-header h1');
+            if (userType === 'customer') {
+                header.textContent = 'Customer Login';
+            } else if (userType === 'staff') {
+                header.textContent = 'Staff Login';
+            } else if (userType === 'admin') {
+                header.textContent = 'Admin Login';
+            }
+        }
+
+        function backToSelection() {
+            // Hide login form
+            document.getElementById('login-form-element').style.display = 'none';
+
+            // Show user type selection
+            document.querySelector('.user-type-selection').style.display = 'flex';
+            document.querySelector('.card-header h1').textContent = 'Welcome to Jeannhella\'s Cafe';
+            document.querySelector('.card-header p').textContent = 'Choose your login type';
+
+            // Clear form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('user_type').value = '';
+        }
+    </script>
+
+</body>
+
+</html>
